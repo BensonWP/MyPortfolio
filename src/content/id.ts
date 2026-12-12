@@ -5,9 +5,9 @@ export const id: LocaleContent = {
   profile: {
     roles: ["Full Stack Developer", "Flutter", "Alur kerja berbantuan AI"],
     headline: {
-      lead: "Mengubah ide menjadi",
-      accent: "aplikasi nyata",
-      close: "yang dipakai setiap hari.",
+      lead: "Dari model data",
+      accent: "ke antarmuka",
+      close: "yang bertahan di perangkat nyata.",
     },
     intro:
       "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dengan Flutter dan sistem web dengan Laravel, PHP, dan MySQL. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",

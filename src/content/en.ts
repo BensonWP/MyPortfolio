@@ -5,9 +5,9 @@ export const en: LocaleContent = {
   profile: {
     roles: ["Full Stack Developer", "Flutter", "AI-assisted workflow"],
     headline: {
-      lead: "Turning ideas into",
-      accent: "real apps",
-      close: "people use every day.",
+      lead: "From data model",
+      accent: "to interface",
+      close: "that holds up on real devices.",
     },
     intro:
       "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps with Flutter and web systems with Laravel, PHP, and MySQL. I use AI as a tool, then verify the result until it holds up.",
