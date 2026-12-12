@@ -361,5 +361,22 @@ export const en: LocaleContent = {
       },
     },
   ],
-  experience: [],
+  experience: [
+    {
+      role: "Full Stack Developer",
+      company: "Independent practice",
+      period: "2026 — Present",
+      summary:
+        "Designing and shipping three apps end to end: a family-store POS with customer ordering, a local-first finance tracker, and an odometer-based vehicle log. Data models, backends, sync, and interfaces, all solo.",
+      skills: ["Flutter", "Dart", "Firebase", "Drift / SQLite", "Riverpod", "Git"],
+    },
+    {
+      role: "Programmer (Industrial Internship)",
+      company: "CV Akses Digital, Cirebon",
+      period: "Jul 2026 — Dec 2026",
+      summary:
+        "Built five modules of a customer management system (customer flow, work orders, service changes, billing, termination) plus contract features and inventory integration APIs across three connected Laravel systems.",
+      skills: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "REST API", "GitHub"],
+    },
+  ],
 };

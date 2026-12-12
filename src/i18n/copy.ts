@@ -38,7 +38,8 @@ export type UiCopy = {
     caseStudyAria: string;
   };
   experience: {
-    heading: string;
+    headingLead: string;
+    headingAccent: string;
     lead: string;
   };
   contact: {
@@ -127,6 +128,7 @@ const en: UiCopy = {
     links: [
       { label: "About", href: "#about" },
       { label: "Projects", href: "#projects" },
+      { label: "Experience", href: "#experience" },
       { label: "Contact", href: "#contact" },
     ],
   },
@@ -157,8 +159,9 @@ const en: UiCopy = {
     caseStudyAria: "Read the {title} case study",
   },
   experience: {
-    heading: "Where I have worked",
-    lead: "Roles appear here as they become public. Until then, the projects above carry the details.",
+    headingLead: "Experience that",
+    headingAccent: "speaks volumes.",
+    lead: "From an industrial internship inside a software company to three apps designed, built, and shipped solo. The line keeps moving.",
   },
   contact: {
     headingLead: "Have a project that needs",
@@ -251,6 +254,7 @@ const id: UiCopy = {
     links: [
       { label: "Tentang", href: "#about" },
       { label: "Proyek", href: "#projects" },
+      { label: "Pengalaman", href: "#experience" },
       { label: "Kontak", href: "#contact" },
     ],
   },
@@ -281,8 +285,9 @@ const id: UiCopy = {
     caseStudyAria: "Baca studi kasus {title}",
   },
   experience: {
-    heading: "Tempat saya pernah bekerja",
-    lead: "Riwayat peran akan tampil di sini begitu datanya bisa dipublikasikan. Sementara itu, detailnya ada di proyek di atas.",
+    headingLead: "Pengalaman yang",
+    headingAccent: "membuktikan dirinya.",
+    lead: "Dari magang industri di perusahaan perangkat lunak sampai tiga aplikasi yang dirancang, dibangun, dan dirilis sendiri. Garisnya terus bergerak.",
   },
   contact: {
     headingLead: "Punya proyek yang butuh",

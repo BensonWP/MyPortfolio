@@ -63,7 +63,7 @@ export default function Contact() {
               transition={{ duration: 0.5 }}
               className="eyebrow"
             >
-              03 / {copy.sections.contact}
+              04 / {copy.sections.contact}
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}

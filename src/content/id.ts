@@ -361,5 +361,22 @@ export const id: LocaleContent = {
       },
     },
   ],
-  experience: [],
+  experience: [
+    {
+      role: "Full Stack Developer",
+      company: "Praktik independen",
+      period: "2026 — Sekarang",
+      summary:
+        "Merancang dan merilis tiga aplikasi dari awal sampai akhir: POS usaha keluarga dengan pemesanan pelanggan, pencatat keuangan local-first, dan log kendaraan berbasis odometer. Model data, backend, sync, dan antarmuka, dikerjakan sendiri.",
+      skills: ["Flutter", "Dart", "Firebase", "Drift / SQLite", "Riverpod", "Git"],
+    },
+    {
+      role: "Programmer (Magang Industri)",
+      company: "CV Akses Digital, Cirebon",
+      period: "Jul 2026 — Des 2026",
+      summary:
+        "Mengerjakan lima modul Sistem Manajemen Pelanggan (alur pelanggan, perintah kerja, perubahan layanan, penagihan, terminasi) plus fitur kontrak dan API integrasi inventory pada tiga sistem Laravel yang saling terhubung.",
+      skills: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "REST API", "GitHub"],
+    },
+  ],
 };

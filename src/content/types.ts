@@ -107,7 +107,8 @@ export type ExperienceItem = {
   role: string;
   company: string;
   period: string;
-  points: string[];
+  summary: string;
+  skills: string[];
 };
 
 export type LocaleContent = {

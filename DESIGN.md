@@ -44,8 +44,9 @@ teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
   Nothing claims a real customer, metric, or logo.
 - **Languages:** the site ships Indonesian first with an English toggle. Facts that must not
   differ per language (URLs, image paths, tags, years) live once in `src/content/shared.ts`;
-  only prose is duplicated per locale. The Experience section stays hidden until the internship
-  details are public, rather than showing placeholder roles.
+  only prose is duplicated per locale. Experience is an alternating timeline with the real
+  internship at CV Akses Digital (taken from the internship report) and the independent
+  full-stack practice, never invented roles.
 
 ## Color theme
 
