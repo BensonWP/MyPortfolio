@@ -10,8 +10,8 @@ export const en: LocaleContent = {
       close: "people use every day.",
     },
     intro:
-      "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps and web interfaces with Flutter, Firebase, and React. I use AI as a tool, then verify the result until it holds up.",
-    availability: "Open to work",
+      "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps with Flutter and web systems with Laravel, PHP, and MySQL. I use AI as a tool, then verify the result until it holds up.",
+    availability: "Open to freelance & junior roles",
   },
   about: {
     heading: {
@@ -20,7 +20,7 @@ export const en: LocaleContent = {
     },
     lead: "I like the part of the job where a design has to hold up on a real device: real content, small screens, slow connections, and keyboard users.",
     paragraphs: [
-      "My work sits where the data model and the interface meet. Most projects are Flutter apps backed by Drift/SQLite or Firebase, with React and TypeScript for the web, so a feature starts as a schema and a sync rule before it becomes a screen.",
+      "My work sits where the data model and the interface meet. Most of my personal projects are Flutter apps backed by Drift/SQLite or Firebase, while my internship work was Laravel web systems on MySQL with REST APIs, so a feature starts as a schema and a sync rule before it becomes a screen.",
       "I use AI as an accelerator, not an autopilot: I write the spec, review what comes back line by line, and only call it done when tests, a clean analyze, and a manual pass on a real device agree. Edge cases get the same attention as the happy path.",
     ],
     services: [
@@ -30,16 +30,16 @@ export const en: LocaleContent = {
       },
       {
         title: "Web development",
-        text: "React and TypeScript interfaces with Tailwind CSS, from a Figma file to responsive, accessible screens.",
+        text: "Laravel and PHP web systems with MySQL and Tailwind CSS, turning a business flow into modules connected through REST APIs.",
       },
       {
         title: "Data, sync, and testing",
-        text: "Drift/SQLite models, Firebase or Supabase backends with security rules, plus unit tests for the logic that money and dates depend on.",
+        text: "Drift/SQLite and MySQL models, a Firebase backend with security rules plus Supabase Storage for images, and unit tests for the logic that money and dates depend on.",
       },
     ],
     facts: [
-      { label: "Focus", value: "Mobile and web applications" },
-      { label: "Currently", value: "Internship as a full stack developer" },
+      { label: "Focus", value: "Flutter mobile apps and Laravel web systems" },
+      { label: "Currently", value: "7th-semester student (internship completed)" },
       { label: "Location", value: sharedProfile.location },
     ],
   },
@@ -364,19 +364,20 @@ export const en: LocaleContent = {
   experience: [
     {
       role: "Full Stack Developer",
-      company: "Independent practice",
-      period: "2026 — Present",
-      summary:
-        "Designing and shipping three apps end to end: a family-store POS with customer ordering, a local-first finance tracker, and an odometer-based vehicle log. Data models, backends, sync, and interfaces, all solo.",
-      skills: ["Flutter", "Dart", "Firebase", "Drift / SQLite", "Riverpod", "Git"],
-    },
-    {
-      role: "Programmer (Industrial Internship)",
       company: "CV Akses Digital, Cirebon",
       period: "Jul 2026 — Dec 2026",
+      tag: "Internship",
       summary:
         "Built five modules of a customer management system (customer flow, work orders, service changes, billing, termination) plus contract features and inventory integration APIs across three connected Laravel systems.",
       skills: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "REST API", "GitHub"],
+    },
+    {
+      role: "D4 Smart City Information Systems",
+      company: "Politeknik Negeri Indramayu",
+      period: "2023 — expected 2027",
+      summary:
+        "7th-semester student in the D4 Smart City Information Systems program. The industrial internship at CV Akses Digital counted as the Industrial Internship course, with the final project still ahead.",
+      skills: [],
     },
   ],
 };

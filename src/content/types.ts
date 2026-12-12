@@ -109,6 +109,7 @@ export type ExperienceItem = {
   period: string;
   summary: string;
   skills: string[];
+  tag?: string;
 };
 
 export type LocaleContent = {

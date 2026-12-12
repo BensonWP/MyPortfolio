@@ -79,7 +79,18 @@ export default function Experience() {
                         onLeft ? "lg:text-right" : ""
                       }`}
                     >
-                      <p className="text-sm font-semibold text-accent-text">
+                      {job.tag ? (
+                        <p>
+                          <span className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
+                            {job.tag}
+                          </span>
+                        </p>
+                      ) : null}
+                      <p
+                        className={`text-sm font-semibold text-accent-text ${
+                          job.tag ? "mt-3" : "mt-0"
+                        }`}
+                      >
                         {job.period}
                       </p>
                       <h3 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
@@ -91,21 +102,23 @@ export default function Experience() {
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                         {job.summary}
                       </p>
-                      <ul
-                        aria-label={job.skills.join(", ")}
-                        className={`mt-6 flex flex-wrap gap-2 ${
-                          onLeft ? "lg:justify-end" : ""
-                        }`}
-                      >
-                        {job.skills.map((skill) => (
-                          <li
-                            key={skill}
-                            className="rounded-full border border-border bg-background/70 px-3.5 py-1.5 text-xs font-medium text-muted-foreground"
-                          >
-                            {skill}
-                          </li>
-                        ))}
-                      </ul>
+                      {job.skills.length > 0 ? (
+                        <ul
+                          aria-label={job.skills.join(", ")}
+                          className={`mt-6 flex flex-wrap gap-2 ${
+                            onLeft ? "lg:justify-end" : ""
+                          }`}
+                        >
+                          {job.skills.map((skill) => (
+                            <li
+                              key={skill}
+                              className="rounded-full border border-border bg-background/70 px-3.5 py-1.5 text-xs font-medium text-muted-foreground"
+                            >
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </article>
                   </div>
                 </motion.li>

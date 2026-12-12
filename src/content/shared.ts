@@ -17,13 +17,15 @@ export const portraitSrc = "/profile-placeholder.svg";
 export const techStack = [
   "Flutter",
   "Dart",
-  "React",
-  "TypeScript",
+  "Laravel",
+  "PHP",
+  "MySQL",
   "Tailwind CSS",
   "Firebase",
   "Supabase",
   "Drift / SQLite",
   "Riverpod",
+  "REST API",
   "Git",
 ];
 

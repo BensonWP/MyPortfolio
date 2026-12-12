@@ -10,8 +10,8 @@ export const id: LocaleContent = {
       close: "yang dipakai setiap hari.",
     },
     intro:
-      "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dan antarmuka web dengan Flutter, Firebase, dan React. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",
-    availability: "Terbuka untuk pekerjaan",
+      "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dengan Flutter dan sistem web dengan Laravel, PHP, dan MySQL. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",
+    availability: "Terbuka untuk freelance & posisi junior",
   },
   about: {
     heading: {
@@ -20,7 +20,7 @@ export const id: LocaleContent = {
     },
     lead: "Saya senang pada bagian pekerjaan ketika desain harus bertahan di perangkat pengguna: konten asli, layar kecil, koneksi lambat, dan pengguna keyboard.",
     paragraphs: [
-      "Pekerjaan saya berada di titik pertemuan model data dan antarmuka. Kebanyakan proyek adalah aplikasi Flutter dengan Drift/SQLite atau Firebase di belakangnya, ditambah React dan TypeScript untuk web, jadi sebuah fitur mulai dari skema dan aturan sync sebelum menjadi layar.",
+      "Pekerjaan saya berada di titik pertemuan model data dan antarmuka. Proyek pribadi saya adalah aplikasi Flutter dengan Drift/SQLite atau Firebase di belakangnya, sedangkan pengalaman magang saya adalah sistem web Laravel dengan MySQL dan REST API, jadi sebuah fitur mulai dari skema dan aturan sync sebelum menjadi layar.",
       "Saya memakai AI sebagai akselerator, bukan autopilot: saya menulis spesifikasinya, meninjau hasilnya baris demi baris, dan baru menyebut selesai ketika test, analyze yang bersih, dan pengecekan manual di perangkat nyata sepakat. Kasus tepi mendapat perhatian yang sama seperti jalur utama.",
     ],
     services: [
@@ -30,16 +30,16 @@ export const id: LocaleContent = {
       },
       {
         title: "Pengembangan web",
-        text: "Antarmuka React dan TypeScript dengan Tailwind CSS, dari file Figma menjadi layar yang responsif dan aksesibel.",
+        text: "Sistem web Laravel dan PHP dengan MySQL dan Tailwind CSS, dari alur bisnis menjadi modul yang saling terhubung lewat REST API.",
       },
       {
         title: "Data, sync, dan pengujian",
-        text: "Model Drift/SQLite, backend Firebase atau Supabase dengan security rules, plus unit test untuk logika yang menentukan uang dan tanggal.",
+        text: "Model Drift/SQLite dan MySQL, backend Firebase dengan security rules dan Supabase Storage untuk gambar, plus unit test untuk logika yang menentukan uang dan tanggal.",
       },
     ],
     facts: [
-      { label: "Fokus", value: "Aplikasi mobile dan web" },
-      { label: "Saat ini", value: "Magang sebagai full stack developer" },
+      { label: "Fokus", value: "Aplikasi mobile Flutter dan sistem web Laravel" },
+      { label: "Saat ini", value: "Mahasiswa semester 7 (magang selesai)" },
       { label: "Lokasi", value: sharedProfile.location },
     ],
   },
@@ -364,19 +364,20 @@ export const id: LocaleContent = {
   experience: [
     {
       role: "Full Stack Developer",
-      company: "Praktik independen",
-      period: "2026 — Sekarang",
-      summary:
-        "Merancang dan merilis tiga aplikasi dari awal sampai akhir: POS usaha keluarga dengan pemesanan pelanggan, pencatat keuangan local-first, dan log kendaraan berbasis odometer. Model data, backend, sync, dan antarmuka, dikerjakan sendiri.",
-      skills: ["Flutter", "Dart", "Firebase", "Drift / SQLite", "Riverpod", "Git"],
-    },
-    {
-      role: "Programmer (Magang Industri)",
       company: "CV Akses Digital, Cirebon",
       period: "Jul 2026 — Des 2026",
+      tag: "Magang",
       summary:
         "Mengerjakan lima modul Sistem Manajemen Pelanggan (alur pelanggan, perintah kerja, perubahan layanan, penagihan, terminasi) plus fitur kontrak dan API integrasi inventory pada tiga sistem Laravel yang saling terhubung.",
       skills: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "REST API", "GitHub"],
+    },
+    {
+      role: "D4 Sistem Informasi Kota Cerdas",
+      company: "Politeknik Negeri Indramayu",
+      period: "2023 — diperkirakan lulus 2027",
+      summary:
+        "Mahasiswa semester 7 di program studi D4 Sistem Informasi Kota Cerdas. Magang industri di CV Akses Digital menjadi mata kuliah Program Magang Industri, dan tugas akhir masih di depan.",
+      skills: [],
     },
   ],
 };

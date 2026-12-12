@@ -161,12 +161,12 @@ const en: UiCopy = {
   experience: {
     headingLead: "Experience that",
     headingAccent: "speaks volumes.",
-    lead: "From an industrial internship inside a software company to three apps designed, built, and shipped solo. The line keeps moving.",
+    lead: "From an industrial internship as a full stack developer at CV Akses Digital to D4 studies now in semester 7. The line keeps moving.",
   },
   contact: {
     headingLead: "Have a project that needs",
     headingAccent: "care?",
-    lead: "Tell me what you are building and where it is stuck. The form opens your mail client with the message ready to send.",
+    lead: "Tell me what you are building and where it is stuck. Freelance projects and junior roles are both fine to discuss. The form opens your mail client with the message ready to send.",
     emailLabel: "Email",
     nameLabel: "Your name",
     namePlaceholder: "Your Name",
@@ -287,12 +287,12 @@ const id: UiCopy = {
   experience: {
     headingLead: "Pengalaman yang",
     headingAccent: "membuktikan dirinya.",
-    lead: "Dari magang industri di perusahaan perangkat lunak sampai tiga aplikasi yang dirancang, dibangun, dan dirilis sendiri. Garisnya terus bergerak.",
+    lead: "Dari magang industri sebagai full stack developer di CV Akses Digital sampai studi D4 yang sekarang berjalan di semester 7. Garisnya terus bergerak.",
   },
   contact: {
     headingLead: "Punya proyek yang butuh",
     headingAccent: "perhatian?",
-    lead: "Ceritakan apa yang sedang kamu bangun dan di bagian mana mentok. Formulir ini membuka aplikasi email dengan pesan siap kirim.",
+    lead: "Ceritakan apa yang sedang kamu bangun dan di bagian mana mentok. Proyek freelance maupun posisi junior sama-sama bisa dibicarakan. Formulir ini membuka aplikasi email dengan pesan siap kirim.",
     emailLabel: "Email",
     nameLabel: "Nama kamu",
     namePlaceholder: "Nama kamu",

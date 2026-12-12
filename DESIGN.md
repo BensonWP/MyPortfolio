@@ -1,6 +1,6 @@
 # Design direction
 
-Reading this as: a personal portfolio for a frontend developer and designer, in a calm editorial
+Reading this as: a personal portfolio for a full stack developer, in a calm editorial
 teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 
 ## Identity
@@ -45,8 +45,9 @@ teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 - **Languages:** the site ships Indonesian first with an English toggle. Facts that must not
   differ per language (URLs, image paths, tags, years) live once in `src/content/shared.ts`;
   only prose is duplicated per locale. Experience is an alternating timeline with the real
-  internship at CV Akses Digital (taken from the internship report) and the independent
-  full-stack practice, never invented roles.
+  internship at CV Akses Digital (taken from the internship report) and the D4 studies at
+  Politeknik Negeri Indramayu, never invented roles. Claims follow the showcased projects:
+  Flutter apps for the personal work, Laravel systems for the internship.
 
 ## Color theme
 

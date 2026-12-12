@@ -33,7 +33,7 @@ Content lives in `src/content/`, split so language and facts never mix:
 The site ships in Indonesian by default with an English toggle in the navbar
 (`src/i18n/`). The choice persists in `localStorage("locale")` and updates
 `<html lang>`. The Experience timeline (`experience` in both content files) lists
-the CV Akses Digital internship and the independent full-stack practice.
+the CV Akses Digital internship and the D4 studies at Politeknik Negeri Indramayu.
 
 Assets in `public/`:
 
