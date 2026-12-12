@@ -10,7 +10,7 @@ export const en: LocaleContent = {
       close: "people use every day.",
     },
     intro:
-      "Hi, I'm Benson, a full stack developer building Android apps and web interfaces with Flutter, Firebase, and React. I use AI as a tool, then verify the result until it holds up.",
+      "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps and web interfaces with Flutter, Firebase, and React. I use AI as a tool, then verify the result until it holds up.",
     availability: "Open to work",
   },
   about: {

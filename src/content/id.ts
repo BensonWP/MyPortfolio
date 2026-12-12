@@ -10,7 +10,7 @@ export const id: LocaleContent = {
       close: "yang dipakai setiap hari.",
     },
     intro:
-      "Halo, saya Benson, full stack developer yang membangun aplikasi Android dan antarmuka web dengan Flutter, Firebase, dan React. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",
+      "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dan antarmuka web dengan Flutter, Firebase, dan React. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",
     availability: "Terbuka untuk pekerjaan",
   },
   about: {

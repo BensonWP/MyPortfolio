@@ -91,7 +91,7 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
           aria-label={`${sharedProfile.name}, ${copy.nav.backToHome}`}
         >
           <span className="not-italic font-sans font-extrabold">
-            {sharedProfile.initials.charAt(0)}
+            {sharedProfile.initials}
           </span>
           <span className="text-primary">.</span>
         </Link>

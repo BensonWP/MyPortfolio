@@ -40,7 +40,7 @@ teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 - **Screenshots:** project images are real captures from the running apps, taken on a phone
   with clearly-labelled sample data ("Contoh ...") in demo builds, so no real balances, plates,
   or customer names are published. Covers are 1600x1000 compositions of the lead screenshot in a
-  phone frame. The portrait photo is still the "B" monogram placeholder until a real photo exists.
+  phone frame. The portrait photo is still the "Ben" monogram placeholder until a real photo exists.
   Nothing claims a real customer, metric, or logo.
 - **Languages:** the site ships Indonesian first with an English toggle. Facts that must not
   differ per language (URLs, image paths, tags, years) live once in `src/content/shared.ts`;

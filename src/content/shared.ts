@@ -6,7 +6,7 @@ import type { SharedProject, SharedProfile } from "./types";
 
 export const sharedProfile: SharedProfile = {
   name: "Benson Wira Pambudi",
-  initials: "B",
+  initials: "Ben",
   email: "bensonwp301202@gmail.com",
   location: "Cirebon, Indonesia",
   socials: [{ label: "GitHub", href: "https://github.com/BensonWP" }],
