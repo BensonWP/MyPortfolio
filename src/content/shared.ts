@@ -8,7 +8,7 @@ export const sharedProfile: SharedProfile = {
   name: "Benson Wira Pambudi",
   initials: "B",
   email: "bensonwp301202@gmail.com",
-  location: "Indonesia",
+  location: "Cirebon, Indonesia",
   socials: [{ label: "GitHub", href: "https://github.com/BensonWP" }],
 };
 
