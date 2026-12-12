@@ -5,7 +5,7 @@ import type { SharedProject, SharedProfile } from "./types";
 // per locale, or the two versions will drift apart.
 
 export const sharedProfile: SharedProfile = {
-  name: "Benson",
+  name: "Benson Wira Pambudi",
   initials: "B",
   email: "bensonwp301202@gmail.com",
   location: "Indonesia",
