@@ -11,7 +11,7 @@ export const en: LocaleContent = {
     },
     intro:
       "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps with Flutter and web systems with Laravel, PHP, and MySQL. I use AI as a tool, then verify the result until it holds up.",
-    availability: "Open to freelance & junior roles",
+    availability: "Open To Work",
   },
   about: {
     heading: {

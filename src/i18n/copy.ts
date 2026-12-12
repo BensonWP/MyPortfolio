@@ -166,7 +166,7 @@ const en: UiCopy = {
   contact: {
     headingLead: "Have a project that needs",
     headingAccent: "care?",
-    lead: "Tell me what you are building and where it is stuck. Freelance projects and junior roles are both fine to discuss. The form opens your mail client with the message ready to send.",
+    lead: "Tell me what you are building and where it is stuck. The form opens your mail client with the message ready to send.",
     emailLabel: "Email",
     nameLabel: "Your name",
     namePlaceholder: "Your Name",
@@ -292,7 +292,7 @@ const id: UiCopy = {
   contact: {
     headingLead: "Punya proyek yang butuh",
     headingAccent: "perhatian?",
-    lead: "Ceritakan apa yang sedang kamu bangun dan di bagian mana mentok. Proyek freelance maupun posisi junior sama-sama bisa dibicarakan. Formulir ini membuka aplikasi email dengan pesan siap kirim.",
+    lead: "Ceritakan apa yang sedang kamu bangun dan di bagian mana mentok. Formulir ini membuka aplikasi email dengan pesan siap kirim.",
     emailLabel: "Email",
     nameLabel: "Nama kamu",
     namePlaceholder: "Nama kamu",

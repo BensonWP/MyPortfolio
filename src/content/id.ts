@@ -11,7 +11,7 @@ export const id: LocaleContent = {
     },
     intro:
       "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dengan Flutter dan sistem web dengan Laravel, PHP, dan MySQL. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",
-    availability: "Terbuka untuk freelance & posisi junior",
+    availability: "Open To Work",
   },
   about: {
     heading: {
