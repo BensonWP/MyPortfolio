@@ -10,6 +10,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
   --color-primary-strong: var(--primary-strong);
   --color-primary-soft: var(--primary-soft);
@@ -62,6 +63,7 @@
   --muted: #e4eaf0;
   --muted-foreground: #556575;
   --border: #cfd9e2;
+  --border-strong: #6e869c;
   --primary: #0b7f77;
   --primary-strong: #0a6b64;
   --primary-soft: #dff2ef;
@@ -72,6 +74,8 @@
   --tape: rgba(11, 127, 119, 0.16);
   --shadow-print: 0 1px 2px rgba(7, 32, 36, 0.28),
     0 18px 36px -16px rgba(7, 32, 36, 0.5);
+  --shadow-header: 0 1px 2px rgb(16 26 36 / 0.07),
+    0 12px 32px -16px rgb(16 26 36 / 0.22);
   color-scheme: light;
 }
 
@@ -82,6 +86,7 @@
   --muted: #1d262d;
   --muted-foreground: #94a3ae;
   --border: #26323a;
+  --border-strong: #5a7284;
   --primary: #0b7f77;
   --primary-strong: #0a6b64;
   --primary-soft: #132d2b;
@@ -92,6 +97,8 @@
   --tape: rgba(53, 201, 186, 0.18);
   --shadow-print: 0 1px 2px rgba(7, 32, 36, 0.28),
     0 18px 36px -16px rgba(7, 32, 36, 0.5);
+  --shadow-header: 0 1px 2px rgb(0 0 0 / 0.35),
+    0 12px 32px -16px rgb(0 0 0 / 0.55);
   color-scheme: dark;
 }
 
@@ -138,10 +145,10 @@
 }
 
 @layer components {
-  .glass {
-    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  .header-solid {
+    background-color: color-mix(in srgb, var(--surface) 96%, transparent);
     backdrop-filter: blur(14px);
-    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    box-shadow: var(--shadow-header);
   }
 
   .card-surface {

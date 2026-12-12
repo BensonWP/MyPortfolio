@@ -12,7 +12,7 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
   };
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-border-strong bg-surface">
       <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
           <div>

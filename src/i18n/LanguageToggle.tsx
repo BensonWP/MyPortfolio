@@ -13,7 +13,7 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label={copy.language.label}
-      className="flex items-center rounded-full border border-border p-1"
+      className="flex items-center rounded-full border border-border-strong p-1"
     >
       {options.map((option) => {
         const active = locale === option.value;

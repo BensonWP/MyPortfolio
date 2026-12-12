@@ -8,7 +8,7 @@ teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 - **Personality:** precise, calm, slightly editorial. The work and the writing do the bragging.
 - **Type:** Inter for UI text because it holds up at small sizes, Playfair Display italic as the
   human counterpoint in headlines and project titles. The serif italic is the repeated motif.
-- **Palette:** warm grey background, near-black ink, teal as the single accent. Teal was chosen
+- **Palette:** cool grey background, near-black ink, teal as the single accent. Teal was chosen
   because it reads as considered and technical without the default blue-purple AI gradient.
   Contrast is WCAG AA in both themes.
 - **Themes:** light and dark both ship, because visitors read portfolios at night too. Both use
@@ -16,8 +16,13 @@ teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 
 ## Reasons for specific choices
 
-- **Glass:** used on the fixed navbar only, to keep navigation legible over content while
-  scrolling. No glass cards, no glass footer.
+- **Header and footer surfaces:** the fixed navbar turns solid (`surface` at 96% + blur + a
+  soft shadow) once scrolled, so navigation stays legible over content; the footer is a
+  `surface` band closed by a `border-strong` rule. No glass cards.
+- **Control outlines:** `--border-strong` (`#6e869c` light / `#5a7284` dark, at least 3:1
+  against both background and surface) is reserved for input outlines, the theme and language
+  toggles, and the header/footer rules. Decorative card borders stay on the softer `--border`,
+  which is far too faint to carry a control on its own.
 - **Glow and shadow:** one soft shadow on the single portrait card to make it the focal point of
   the hero. Everything else sits flat.
 - **Portrait print:** the hero photo is framed like a physical print: cream paper in both

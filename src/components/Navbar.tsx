@@ -76,9 +76,7 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid
-          ? "glass py-3 shadow-[0_1px_0_0_var(--border)]"
-          : "py-5"
+        solid ? "header-solid py-3" : "py-5"
       }`}
     >
       <nav
@@ -135,7 +133,7 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className="border-t border-border bg-surface px-5 pb-6 pt-2 md:hidden"
+          className="border-t border-border-strong bg-surface px-5 pb-6 pt-2 md:hidden"
         >
           <ul className="flex flex-col">
             {copy.nav.links.map((link) => (
