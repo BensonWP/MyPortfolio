@@ -18,29 +18,40 @@ npm run preview
 
 ## Where to edit
 
-All placeholder content lives in `src/lib/data.ts`. Replace:
+Content lives in `src/content/`, split so language and facts never mix:
 
-- `profile` (name, initials, roles, headline, intro, email, location)
-- `socials` (GitHub and LinkedIn URLs)
-- `projects` (title, summary, tags, role, cover image, and the `detail`
-  object: year, timeline, problem, approach, outcome, lessons, features,
-  highlights, screens, and optional `links` with `repo` and `live` URLs)
-- `experience` (role, company, period, bullet points)
+- `shared.ts`: values identical in both languages (name, initials, email,
+  location, socials, tech stack, and per-project slug, cover, tags, year,
+  and `links` with `repo`/`live` URLs)
+- `en.ts` / `id.ts`: all prose per language (roles, headline, intro, about,
+  per-project title, summary, role, status label, and the `detail` object:
+  timeline, problem, approach, outcome, lessons, features, highlights,
+  screen captions)
+- `types.ts` / `index.ts`: types and `getContent(locale)` /
+  `getAdjacentProjects(locale, slug)` resolvers
+
+The site ships in Indonesian by default with an English toggle in the navbar
+(`src/i18n/`). The choice persists in `localStorage("locale")` and updates
+`<html lang>`. The Experience section is hidden until internship details are
+public; add entries to `experience` in both content files to bring it back.
 
 Assets in `public/`:
 
 - `profile-placeholder.svg` is the placeholder portrait. To use your own photo,
-  point `portrait.src` in `src/lib/data.ts` at it. A 4/5 crop works best.
-- `projects/project-*.svg` are placeholder covers.
-- `projects/screens/screen-*.svg` are placeholder preview screens (4/5).
-  Point `detail.screens` at real captures when you have them.
+  point `portraitSrc` in `src/content/shared.ts` at it. A 4/5 crop works best.
+- `projects/<slug>.webp` are the 1600x1000 covers: the lead screenshot inside a
+  phone frame over a teal gradient, referenced from `shared.ts`.
+- `projects/screens/<slug>-*.webp` are real app screenshots (720px wide, WebP),
+  four per project, referenced by `screens` in `shared.ts`. They were captured
+  from demo builds with sample data, so no real balances or plates are published.
 
 ## Structure
 
 | File | Purpose |
 | --- | --- |
-| `src/components/Navbar.tsx` | Fixed nav, theme toggle, mobile menu |
+| `src/components/Navbar.tsx` | Fixed nav, theme and language toggles, mobile menu |
 | `src/components/ThemeToggle.tsx` | Light/dark toggle button |
+| `src/i18n/` | Locale provider, UI copy per language, language toggle |
 | `src/components/Hero.tsx` | Intro, portrait, socials, tech marquee |
 | `src/components/PortraitPrint.tsx` | Photo print frame, tape strip, status sticker, cursor parallax |
 | `src/components/About.tsx` | Bio, services, quick facts |

@@ -1,8 +1,10 @@
 import { ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import { navLinks, profile, socials } from "../lib/data";
+import { sharedProfile } from "../content/shared";
+import { useLocale } from "../i18n/LocaleProvider";
 
 export default function Footer() {
+  const { copy } = useLocale();
   const scrollToTop = () => {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -18,16 +20,15 @@ export default function Footer() {
               to="/"
               className="font-serif text-4xl italic leading-none sm:text-5xl"
             >
-              {profile.name}
+              {sharedProfile.name}
             </Link>
             <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-              Frontend development, interface design, and the testing that keeps
-              both honest.
+              {copy.footer.tagline}
             </p>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-            {navLinks.map((link) => (
+          <nav aria-label={copy.footer.navLabel} className="flex flex-wrap gap-x-6 gap-y-2">
+            {copy.nav.links.map((link) => (
               <Link
                 key={link.href}
                 to={`/${link.href}`}
@@ -36,7 +37,7 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
-            {socials.map((social) => (
+            {sharedProfile.socials.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
@@ -52,15 +53,15 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {new Date().getFullYear()} {profile.name}. Built with React
-            and Tailwind CSS.
+            &copy; {new Date().getFullYear()} {sharedProfile.name}.{" "}
+            {copy.footer.builtWith}
           </p>
           <button
             type="button"
             onClick={scrollToTop}
             className="inline-flex min-h-11 w-max cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
           >
-            Back to top
+            {copy.footer.backToTop}
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

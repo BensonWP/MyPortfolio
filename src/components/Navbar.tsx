@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { navLinks, profile } from "../lib/data";
+import { sharedProfile } from "../content/shared";
+import { useLocale } from "../i18n/LocaleProvider";
+import LanguageToggle from "../i18n/LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
 
 type Props = {
@@ -10,6 +12,7 @@ type Props = {
 };
 
 export default function Navbar({ theme, onToggleTheme }: Props) {
+  const { copy } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
@@ -79,23 +82,23 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
       }`}
     >
       <nav
-        aria-label="Main"
+        aria-label={copy.nav.ariaLabel}
         className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 sm:px-8"
       >
         <Link
           to="/"
           className="inline-flex min-h-11 items-center font-serif text-2xl italic tracking-tight"
-          aria-label={`${profile.name}, back to home`}
+          aria-label={`${sharedProfile.name}, ${copy.nav.backToHome}`}
         >
           <span className="not-italic font-sans font-extrabold">
-            {profile.initials.charAt(0)}
+            {sharedProfile.initials.charAt(0)}
           </span>
           <span className="text-primary">.</span>
         </Link>
 
         <div className="hidden items-center gap-3 md:flex">
           <ul className="mr-3 flex items-center gap-7">
-            {navLinks.map((link) => (
+            {copy.nav.links.map((link) => (
               <li key={link.href}>
                 <Link
                   to={`/${link.href}`}
@@ -107,10 +110,12 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
             ))}
           </ul>
 
+          <LanguageToggle />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <LanguageToggle />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             ref={menuToggleRef}
@@ -118,7 +123,7 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
             className="grid h-11 w-11 place-items-center rounded-full text-foreground"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -133,7 +138,7 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
           className="border-t border-border bg-surface px-5 pb-6 pt-2 md:hidden"
         >
           <ul className="flex flex-col">
-            {navLinks.map((link) => (
+            {copy.nav.links.map((link) => (
               <li key={link.href}>
                 <Link
                   to={`/${link.href}`}
@@ -151,7 +156,7 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
             onClick={() => setMenuOpen(false)}
             className="mt-5 flex min-h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
           >
-            Start a conversation
+            {copy.nav.cta}
           </Link>
         </div>
       )}

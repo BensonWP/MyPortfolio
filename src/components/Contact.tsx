@@ -1,7 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { AlertCircle, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { profile, socials } from "../lib/data";
+import { sharedProfile } from "../content/shared";
+import { fill } from "../i18n/copy";
+import { useLocale } from "../i18n/LocaleProvider";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
@@ -9,6 +11,7 @@ const inputClass =
   "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none";
 
 export default function Contact() {
+  const { copy } = useLocale();
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
@@ -24,21 +27,23 @@ export default function Contact() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Errors = {};
-    if (!values.name.trim()) next.name = "Add your name so I know who I am replying to.";
+    if (!values.name.trim()) next.name = copy.contact.nameRequired;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      next.email = "Add a valid email address.";
+      next.email = copy.contact.emailInvalid;
     }
     if (values.message.trim().length < 10) {
-      next.message = "Write at least 10 characters about what you need.";
+      next.message = copy.contact.messageTooShort;
     }
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${values.name}`);
+    const subject = encodeURIComponent(
+      fill(copy.contact.subject, { name: values.name }),
+    );
     const body = encodeURIComponent(
       `${values.message}\n\nReply to: ${values.email}`,
     );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${sharedProfile.email}?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
@@ -58,7 +63,7 @@ export default function Contact() {
               transition={{ duration: 0.5 }}
               className="eyebrow"
             >
-              04 / Contact
+              03 / {copy.sections.contact}
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -67,29 +72,28 @@ export default function Contact() {
               transition={{ duration: 0.6, delay: 0.05 }}
               className="mt-4 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
             >
-              Have a project that needs{" "}
-              <span className="font-serif font-normal italic">care?</span>
+              {copy.contact.headingLead}{" "}
+              <span className="font-serif font-normal italic">{copy.contact.headingAccent}</span>
             </motion.h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Tell me what you are building and where it is stuck. The form
-              opens your mail client with the message ready to send.
+              {copy.contact.lead}
             </p>
 
             <div className="mt-8">
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                Email
+                {copy.contact.emailLabel}
               </p>
               <a
-                href={`mailto:${profile.email}`}
+                href={`mailto:${sharedProfile.email}`}
                 className="link-underline mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-accent-text"
               >
-                {profile.email}
+                {sharedProfile.email}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              {socials.map((social) => (
+              {sharedProfile.socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
@@ -118,7 +122,7 @@ export default function Contact() {
                   htmlFor="name"
                   className="mb-2 block text-sm font-medium"
                 >
-                  Your name
+                  {copy.contact.nameLabel}
                 </label>
                 <input
                   id="name"
@@ -126,7 +130,7 @@ export default function Contact() {
                   value={values.name}
                   onChange={update("name")}
                   autoComplete="name"
-                  placeholder="Your Name"
+                  placeholder={copy.contact.namePlaceholder}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "name-error" : undefined}
                   className={inputClass}
@@ -144,7 +148,7 @@ export default function Contact() {
                   htmlFor="email"
                   className="mb-2 block text-sm font-medium"
                 >
-                  Email
+                  {copy.contact.emailLabel}
                 </label>
                 <input
                   id="email"
@@ -153,7 +157,7 @@ export default function Contact() {
                   value={values.email}
                   onChange={update("email")}
                   autoComplete="email"
-                  placeholder="email@example.com"
+                  placeholder={copy.contact.emailPlaceholder}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "email-error" : undefined}
                   className={inputClass}
@@ -171,7 +175,7 @@ export default function Contact() {
                   htmlFor="message"
                   className="mb-2 block text-sm font-medium"
                 >
-                  Message
+                  {copy.contact.messageLabel}
                 </label>
                 <textarea
                   id="message"
@@ -179,7 +183,7 @@ export default function Contact() {
                   rows={5}
                   value={values.message}
                   onChange={update("message")}
-                  placeholder="What are you building, and what do you need help with?"
+                  placeholder={copy.contact.messagePlaceholder}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "message-error" : undefined}
                   className={`${inputClass} resize-none`}
@@ -197,7 +201,7 @@ export default function Contact() {
               type="submit"
               className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
             >
-              Open mail draft
+              {copy.contact.submit}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
@@ -205,11 +209,11 @@ export default function Contact() {
               {sent ? (
                 <span className="inline-flex items-center gap-1.5 text-accent-text">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  Draft opened in your mail app. Send it from there.
+                  {copy.contact.sent}
                 </span>
               ) : (
                 <span className="text-muted-foreground">
-                  Your message is not stored on this site.
+                  {copy.contact.privacyNote}
                 </span>
               )}
             </p>

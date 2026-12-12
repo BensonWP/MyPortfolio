@@ -1,4 +1,5 @@
 import { Moon, Sun } from "lucide-react";
+import { useLocale } from "../i18n/LocaleProvider";
 
 type Props = {
   theme: "light" | "dark";
@@ -6,11 +7,12 @@ type Props = {
 };
 
 export default function ThemeToggle({ theme, onToggle }: Props) {
+  const { copy } = useLocale();
   return (
     <button
       type="button"
       onClick={onToggle}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={theme === "dark" ? copy.theme.toLight : copy.theme.toDark}
       className="grid h-11 w-11 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
     >
       {theme === "dark" ? (

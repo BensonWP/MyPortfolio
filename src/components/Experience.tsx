@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { experience } from "../lib/data";
+import { useLocale } from "../i18n/LocaleProvider";
 
 export default function Experience() {
+  const { copy, content } = useLocale();
+  const experience = content.experience;
   return (
     <section
       id="experience"
@@ -19,7 +21,7 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
           className="eyebrow"
         >
-          03 / Experience
+          03 / {copy.sections.experience}
         </motion.p>
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <motion.h2
@@ -29,11 +31,10 @@ export default function Experience() {
             transition={{ duration: 0.6, delay: 0.05 }}
             className="text-3xl font-bold tracking-tight sm:text-4xl"
           >
-            Where I have worked
+            {copy.experience.heading}
           </motion.h2>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Placeholder timeline. Add real roles, dates, and one measurable
-            result per line.
+            {copy.experience.lead}
           </p>
         </div>
 

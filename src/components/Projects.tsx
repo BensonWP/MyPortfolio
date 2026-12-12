@@ -1,18 +1,20 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { projects } from "../lib/data";
+import { fill } from "../i18n/copy";
+import { useLocale } from "../i18n/LocaleProvider";
 
-function StatusTag() {
+function StatusTag({ label }: { label: string }) {
   return (
     <span className="rounded-full border border-border bg-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-      Sample entry
+      {label}
     </span>
   );
 }
 
 export default function Projects() {
-  const [featured, ...rest] = projects;
+  const { copy, content } = useLocale();
+  const [featured, ...rest] = content.projects;
 
   return (
     <section id="projects" className="relative scroll-mt-24 py-24 sm:py-32">
@@ -26,7 +28,7 @@ export default function Projects() {
               transition={{ duration: 0.5 }}
               className="eyebrow"
             >
-              02 / Selected work
+              02 / {copy.sections.projects}
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -35,12 +37,11 @@ export default function Projects() {
               transition={{ duration: 0.6, delay: 0.05 }}
               className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              Projects, documented
+              {copy.projects.heading}
             </motion.h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            These three entries are placeholders. Replace them with the work you
-            want to be judged on: one image, one problem, one outcome.
+            {copy.projects.lead}
           </p>
         </div>
 
@@ -54,12 +55,14 @@ export default function Projects() {
           >
             <Link
               to={`/projects/${featured.slug}`}
-              aria-label={`Read the ${featured.title} case study`}
+              aria-label={fill(copy.projects.caseStudyAria, {
+                title: featured.title,
+              })}
               className="group block"
             >
               <img
                 src={featured.cover}
-                alt={`Placeholder cover for ${featured.title}`}
+                alt={fill(copy.projects.coverAlt, { title: featured.title })}
                 width={800}
                 height={600}
                 loading="lazy"
@@ -78,7 +81,7 @@ export default function Projects() {
               <span className="text-xs text-muted-foreground">
                 {featured.role}
               </span>
-              <StatusTag />
+              <StatusTag label={featured.statusLabel} />
             </div>
             <h3 className="mt-4 font-serif text-3xl italic leading-snug sm:text-4xl">
               {featured.title}
@@ -100,7 +103,7 @@ export default function Projects() {
               to={`/projects/${featured.slug}`}
               className="group mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-text"
             >
-              <span className="link-underline">Read the case study</span>
+              <span className="link-underline">{copy.projects.readCaseStudy}</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -121,12 +124,14 @@ export default function Projects() {
               <div className="overflow-hidden rounded-2xl border border-border bg-surface">
                 <Link
                   to={`/projects/${project.slug}`}
-                  aria-label={`Read the ${project.title} case study`}
+                  aria-label={fill(copy.projects.caseStudyAria, {
+                    title: project.title,
+                  })}
                   className="group block"
                 >
                   <img
                     src={project.cover}
-                    alt={`Placeholder cover for ${project.title}`}
+                    alt={fill(copy.projects.coverAlt, { title: project.title })}
                     width={800}
                     height={600}
                     loading="lazy"
@@ -138,7 +143,7 @@ export default function Projects() {
                 <span className="text-xs text-muted-foreground">
                   {project.role}
                 </span>
-                <StatusTag />
+                <StatusTag label={project.statusLabel} />
               </div>
               <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -158,7 +163,7 @@ export default function Projects() {
                 to={`/projects/${project.slug}`}
                 className="group mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-text"
               >
-                <span className="link-underline">Read the case study</span>
+                <span className="link-underline">{copy.projects.readCaseStudy}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"

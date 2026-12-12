@@ -1,22 +1,9 @@
 import { motion } from "framer-motion";
-import { about } from "../lib/data";
-
-const services = [
-  {
-    title: "Interface development",
-    text: "Building responsive, accessible components that match the design and survive real data.",
-  },
-  {
-    title: "UI and interaction design",
-    text: "Turning rough ideas into flows and screens with a clear hierarchy, in Figma then in code.",
-  },
-  {
-    title: "Quality checks",
-    text: "Writing tests and walking through edge cases before a release, not after a bug report.",
-  },
-];
+import { useLocale } from "../i18n/LocaleProvider";
 
 export default function About() {
+  const { copy, content } = useLocale();
+  const about = content.about;
   return (
     <section id="about" className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -29,7 +16,7 @@ export default function About() {
               transition={{ duration: 0.5 }}
               className="eyebrow"
             >
-              01 / About
+              01 / {copy.sections.about}
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -38,13 +25,11 @@ export default function About() {
               transition={{ duration: 0.6, delay: 0.05 }}
               className="mt-4 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
             >
-              Design decisions, backed by{" "}
-              <span className="font-serif font-normal italic">working code.</span>
+              {about.heading.lead}{" "}
+              <span className="font-serif font-normal italic">{about.heading.accent}</span>
             </motion.h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              I like the part of the job where a design has to hold up in a
-              browser: real content, small screens, slow connections, and
-              keyboard users.
+              {about.lead}
             </p>
           </div>
 
@@ -65,7 +50,7 @@ export default function About() {
             </div>
 
             <div className="mt-12 border-t border-border">
-              {services.map((service, index) => (
+              {about.services.map((service, index) => (
                 <motion.div
                   key={service.title}
                   initial={{ opacity: 0, y: 14 }}

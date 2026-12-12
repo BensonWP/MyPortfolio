@@ -2,7 +2,10 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { getAdjacentProjects, profile, projects } from "../lib/data";
+import { getAdjacentProjects } from "../content";
+import { sharedProfile } from "../content/shared";
+import { fill } from "../i18n/copy";
+import { useLocale } from "../i18n/LocaleProvider";
 import NotFound from "./NotFound";
 
 const fadeUp = {
@@ -13,12 +16,13 @@ const fadeUp = {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const index = projects.findIndex((project) => project.slug === slug);
-  const project = projects[index];
+  const { copy, content, locale } = useLocale();
+  const index = content.projects.findIndex((project) => project.slug === slug);
+  const project = content.projects[index];
 
   useEffect(() => {
     if (project) {
-      document.title = `${project.title} | ${profile.name}`;
+      document.title = `${project.title} | ${sharedProfile.name}`;
     }
   }, [project]);
 
@@ -27,20 +31,20 @@ export default function ProjectDetail() {
   }
 
   const detail = project.detail;
-  const { previous, next } = getAdjacentProjects(project.slug);
-  const statusLabel =
-    project.status === "live" ? "Live project" : "Placeholder case study";
+  const { previous, next } = getAdjacentProjects(locale, project.slug);
+  const statusLabel = project.statusLabel;
   const leadScreen = detail.screens[0];
+  const sections = copy.detail.sections;
 
   const storySections = [
     {
-      eyebrow: "03 / The problem",
-      title: "The problem",
+      eyebrow: sections.problemEyebrow,
+      title: sections.problemTitle,
       paragraphs: detail.problem,
     },
     {
-      eyebrow: "04 / The approach",
-      title: "The approach",
+      eyebrow: sections.approachEyebrow,
+      title: sections.approachTitle,
       paragraphs: detail.approach,
     },
   ];
@@ -50,7 +54,7 @@ export default function ProjectDetail() {
       <section data-tone="on-primary" className="bg-primary text-white">
         <div className="mx-auto w-full max-w-6xl px-5 pb-28 pt-32 sm:px-8 sm:pt-36">
           <motion.nav
-            aria-label="Breadcrumb"
+            aria-label={copy.detail.breadcrumbAria}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -61,7 +65,7 @@ export default function ProjectDetail() {
                   to="/"
                   className="inline-flex min-h-11 items-center text-white underline-offset-4 transition-colors hover:underline"
                 >
-                  Home
+                  {copy.detail.breadcrumbHome}
                 </Link>
               </li>
               <li aria-hidden="true" className="text-white">
@@ -72,7 +76,7 @@ export default function ProjectDetail() {
                   to="/#projects"
                   className="inline-flex min-h-11 items-center text-white underline-offset-4 transition-colors hover:underline"
                 >
-                  Projects
+                  {copy.detail.breadcrumbProjects}
                 </Link>
               </li>
               <li aria-hidden="true" className="text-white">
@@ -93,7 +97,7 @@ export default function ProjectDetail() {
             transition={{ duration: 0.55, delay: 0.05 }}
             className="mt-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-white"
           >
-            Project {String(index + 1).padStart(2, "0")} / {detail.year}
+            {copy.detail.projectWord} {String(index + 1).padStart(2, "0")} / {project.year}
           </motion.p>
 
           <motion.h1
@@ -119,7 +123,7 @@ export default function ProjectDetail() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.24 }}
             className="mt-6 flex flex-wrap gap-2"
-            aria-label="Technologies used"
+            aria-label={copy.detail.technologiesLabel}
           >
             {project.tags.map((tag) => (
               <li
@@ -139,7 +143,7 @@ export default function ProjectDetail() {
           >
             <div className="rounded-2xl border border-white/40 bg-black/10 px-4 py-3">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-                Role
+                {copy.detail.roleLabel}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-white">
                 {project.role}
@@ -147,7 +151,7 @@ export default function ProjectDetail() {
             </div>
             <div className="rounded-2xl border border-white/40 bg-black/10 px-4 py-3">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-                Timeline
+                {copy.detail.timelineLabel}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-white">
                 {detail.timeline}
@@ -155,7 +159,7 @@ export default function ProjectDetail() {
             </div>
             <div className="rounded-2xl border border-white/40 bg-black/10 px-4 py-3">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-                Status
+                {copy.detail.statusLabel}
               </dt>
               <dd className="mt-1 text-sm font-semibold text-white">
                 {statusLabel}
@@ -163,33 +167,33 @@ export default function ProjectDetail() {
             </div>
           </motion.dl>
 
-          {detail.links?.live || detail.links?.repo ? (
+          {project.links?.live || project.links?.repo ? (
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.36 }}
               className="mt-9 flex flex-wrap gap-3"
             >
-              {detail.links.live && (
+              {project.links.live && (
                 <a
-                  href={detail.links.live}
+                  href={project.links.live}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-primary transition-colors hover:bg-primary-strong hover:text-white"
                 >
-                  Visit live project
+                  {copy.detail.liveButton}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
-              {detail.links.repo && (
+              {project.links.repo && (
                 <a
-                  href={detail.links.repo}
+                  href={project.links.repo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 bg-black/10 px-7 text-sm font-semibold text-white transition-colors hover:bg-black/20"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
-                  View repository
+                  {copy.detail.repoButton}
                 </a>
               )}
             </motion.div>
@@ -206,7 +210,7 @@ export default function ProjectDetail() {
         >
           <img
             src={project.cover}
-            alt={`Placeholder cover artwork for ${project.title}`}
+            alt={fill(copy.detail.coverAlt, { title: project.title })}
             width={800}
             height={600}
             className="aspect-[16/10] w-full object-cover"
@@ -217,16 +221,15 @@ export default function ProjectDetail() {
       <section className="py-20 sm:py-24" aria-labelledby="detail-features">
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <motion.div {...fadeUp} transition={{ duration: 0.55 }}>
-            <p className="eyebrow">01 / What it does</p>
+            <p className="eyebrow">{sections.featuresEyebrow}</p>
             <h2
               id="detail-features"
               className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              What it does
+              {sections.featuresTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              The main things a person can do here, in the order they meet
-              them. Replace each description with the real behaviour.
+              {sections.featuresLead}
             </p>
           </motion.div>
 
@@ -257,15 +260,15 @@ export default function ProjectDetail() {
             <motion.figure
               {...fadeUp}
               transition={{ duration: 0.65 }}
-              className="mx-auto w-full max-w-md rounded-[2rem] border border-border bg-surface p-3 shadow-sm lg:mx-0"
+              className="mx-auto w-full max-w-xs rounded-[2rem] border border-border bg-surface p-3 shadow-sm sm:max-w-sm lg:mx-0"
             >
               <img
                 src={leadScreen.src}
                 alt={leadScreen.alt}
-                width={400}
-                height={500}
+                width={720}
+                height={1510}
                 loading="lazy"
-                className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+                className="aspect-[72/151] w-full rounded-[1.5rem] object-cover"
               />
               <figcaption className="px-2 pb-2 pt-3 text-center text-sm text-muted-foreground">
                 {leadScreen.caption}
@@ -274,12 +277,12 @@ export default function ProjectDetail() {
           )}
 
           <motion.div {...fadeUp} transition={{ duration: 0.65, delay: 0.08 }}>
-            <p className="eyebrow">02 / How it was built</p>
+            <p className="eyebrow">{sections.builtEyebrow}</p>
             <h2
               id="detail-built"
               className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              How it was built
+              {sections.builtTitle}
             </h2>
             <ul className="mt-8 space-y-6">
               {detail.highlights.map((highlight) => (
@@ -341,16 +344,15 @@ export default function ProjectDetail() {
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <motion.div {...fadeUp} transition={{ duration: 0.55 }}>
-            <p className="eyebrow">05 / What changed</p>
+            <p className="eyebrow">{sections.outcomeEyebrow}</p>
             <h2
               id="detail-outcome"
               className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              What changed
+              {sections.outcomeTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              What is different now that this exists. State it plainly, with
-              only numbers you can point back to your own notes.
+              {sections.outcomeLead}
             </p>
           </motion.div>
 
@@ -381,9 +383,9 @@ export default function ProjectDetail() {
             transition={{ duration: 0.55 }}
             className="mt-16"
           >
-            <p className="eyebrow">06 / Lessons</p>
+            <p className="eyebrow">{sections.lessonsEyebrow}</p>
             <h2 className="mt-3 font-serif text-2xl italic leading-snug sm:text-3xl">
-              What I would do differently
+              {sections.lessonsTitle}
             </h2>
           </motion.div>
 
@@ -413,16 +415,15 @@ export default function ProjectDetail() {
       >
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <motion.div {...fadeUp} transition={{ duration: 0.55 }}>
-            <p className="eyebrow">07 / Preview</p>
+            <p className="eyebrow">{sections.previewEyebrow}</p>
             <h2
               id="detail-preview"
               className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-4xl"
             >
-              Preview
+              {sections.previewTitle}
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Placeholder screens for now. Drop in real captures here and
-              update the captions in `src/lib/data.ts`.
+              {sections.previewLead}
             </p>
           </motion.div>
 
@@ -437,10 +438,10 @@ export default function ProjectDetail() {
                   <img
                     src={screen.src}
                     alt={screen.alt}
-                    width={400}
-                    height={500}
+                    width={720}
+                    height={1510}
                     loading="lazy"
-                    className="aspect-[4/5] w-full rounded-2xl object-cover transition-transform duration-500 hover:scale-[1.02]"
+                    className="aspect-[72/151] w-full rounded-2xl object-cover transition-transform duration-500 hover:scale-[1.02]"
                   />
                 </div>
                 <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -456,12 +457,12 @@ export default function ProjectDetail() {
         <motion.nav
           {...fadeUp}
           transition={{ duration: 0.55 }}
-          aria-label="Project navigation"
+          aria-label={copy.detail.navAria}
           className="grid gap-5 sm:grid-cols-2"
         >
           <Link
             to={`/projects/${previous.slug}`}
-            aria-label={`Previous project: ${previous.title}`}
+            aria-label={fill(copy.detail.previousAria, { title: previous.title })}
             className="group flex items-center gap-5 rounded-3xl border border-border bg-surface px-6 py-7 transition-colors hover:border-primary/50 sm:px-8"
           >
             <ArrowLeft
@@ -469,7 +470,7 @@ export default function ProjectDetail() {
               aria-hidden="true"
             />
             <span className="min-w-0">
-              <span className="eyebrow">Previous project</span>
+              <span className="eyebrow">{copy.detail.previousLabel}</span>
               <span className="mt-2 block truncate font-serif text-2xl italic leading-snug transition-colors group-hover:text-accent-text sm:text-3xl">
                 {previous.title}
               </span>
@@ -477,11 +478,11 @@ export default function ProjectDetail() {
           </Link>
           <Link
             to={`/projects/${next.slug}`}
-            aria-label={`Next project: ${next.title}`}
+            aria-label={fill(copy.detail.nextAria, { title: next.title })}
             className="group flex items-center justify-end gap-5 rounded-3xl border border-border bg-surface px-6 py-7 text-right transition-colors hover:border-primary/50 sm:px-8"
           >
             <span className="min-w-0">
-              <span className="eyebrow">Next project</span>
+              <span className="eyebrow">{copy.detail.nextLabel}</span>
               <span className="mt-2 block truncate font-serif text-2xl italic leading-snug transition-colors group-hover:text-accent-text sm:text-3xl">
                 {next.title}
               </span>
@@ -498,11 +499,10 @@ export default function ProjectDetail() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <motion.div {...fadeUp} transition={{ duration: 0.55 }}>
             <h2 className="text-balance font-serif text-3xl italic leading-tight sm:text-4xl">
-              Want to talk through this work?
+              {copy.detail.closingHeading}
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white sm:text-base">
-              I can walk through the decisions behind this project, and what
-              I would change with real constraints and real users.
+              {copy.detail.closingBody}
             </p>
           </motion.div>
           <motion.div
@@ -514,13 +514,13 @@ export default function ProjectDetail() {
               to="/#projects"
               className="inline-flex min-h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-primary transition-colors hover:bg-primary-strong hover:text-white"
             >
-              Back to all projects
+              {copy.detail.backToProjects}
             </Link>
             <Link
               to="/#contact"
               className="inline-flex min-h-12 items-center rounded-full border border-white/60 bg-black/10 px-7 text-sm font-semibold text-white transition-colors hover:bg-black/20"
             >
-              Talk about this work
+              {copy.detail.talkButton}
             </Link>
           </motion.div>
         </div>

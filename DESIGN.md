@@ -37,8 +37,15 @@ teal style, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 - **Section rhythm:** hero is asymmetric two-column, about is sticky text plus a list,
   projects lead with one featured entry then two cards, experience is a timeline, contact is a
   copy block plus a working form. No two sections share a composition.
-- **Placeholders:** every invented string is written as a placeholder (`[PROJECT TITLE]`,
-  `Your Name`, sample cover art). Nothing claims a real customer, metric, or logo.
+- **Screenshots:** project images are real captures from the running apps, taken on a phone
+  with clearly-labelled sample data ("Contoh ...") in demo builds, so no real balances, plates,
+  or customer names are published. Covers are 1600x1000 compositions of the lead screenshot in a
+  phone frame. The portrait photo is still the "B" monogram placeholder until a real photo exists.
+  Nothing claims a real customer, metric, or logo.
+- **Languages:** the site ships Indonesian first with an English toggle. Facts that must not
+  differ per language (URLs, image paths, tags, years) live once in `src/content/shared.ts`;
+  only prose is duplicated per locale. The Experience section stays hidden until the internship
+  details are public, rather than showing placeholder roles.
 
 ## Color theme
 

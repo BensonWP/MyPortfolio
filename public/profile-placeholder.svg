@@ -13,6 +13,6 @@
   <circle cx="650" cy="180" r="260" fill="none" stroke="url(#arc)" stroke-width="1.5" />
   <circle cx="650" cy="180" r="380" fill="none" stroke="url(#arc)" stroke-width="1" />
   <circle cx="120" cy="880" r="300" fill="none" stroke="#e7fbf7" stroke-opacity="0.14" stroke-width="1" />
-  <text x="400" y="500" font-family="Georgia, serif" font-style="italic" font-size="220" fill="#e7fbf7" text-anchor="middle" opacity="0.9">YN</text>
+  <text x="400" y="500" font-family="Georgia, serif" font-style="italic" font-size="220" fill="#e7fbf7" text-anchor="middle" opacity="0.9">B</text>
   <text x="400" y="570" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#e7fbf7" fill-opacity="0.7" text-anchor="middle">REPLACE WITH YOUR PHOTO</text>
 </svg>

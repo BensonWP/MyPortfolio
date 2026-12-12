@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { portrait, profile, socials, techStack } from "../lib/data";
+import { portraitSrc, sharedProfile, techStack } from "../content/shared";
+import { useLocale } from "../i18n/LocaleProvider";
 import PortraitPrint from "./PortraitPrint";
 
 const container = {
@@ -24,6 +25,8 @@ const socialIcon: Record<string, typeof Github> = {
 };
 
 export default function Hero() {
+  const { copy, content } = useLocale();
+  const profile = content.profile;
   const reduce = useReducedMotion();
 
   return (
@@ -100,14 +103,14 @@ export default function Hero() {
                 to="/#contact"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
               >
-                Start a conversation
+                {copy.hero.primaryCta}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/#projects"
                 className="inline-flex min-h-12 items-center rounded-full border border-border px-7 text-sm font-semibold transition-colors hover:border-primary/60 hover:text-accent-text"
               >
-                See selected work
+                {copy.hero.secondaryCta}
               </Link>
             </motion.div>
 
@@ -115,9 +118,9 @@ export default function Hero() {
               variants={item}
               className="mt-9 flex items-center gap-3"
             >
-              <span className="text-xs text-muted-foreground">Elsewhere</span>
+              <span className="text-xs text-muted-foreground">{copy.hero.elsewhere}</span>
               <span className="h-px w-8 bg-border" aria-hidden="true" />
-              {socials.map((social) => {
+              {sharedProfile.socials.map((social) => {
                 const Icon = socialIcon[social.label] ?? Github;
                 return (
                   <a
@@ -136,16 +139,16 @@ export default function Hero() {
           </div>
 
           <PortraitPrint
-            src={portrait.src}
-            caption={portrait.caption}
+            src={portraitSrc}
+            caption={profile.name}
             location={profile.location}
-            note={portrait.note}
+            note={profile.availability}
           />
         </div>
 
         <motion.div variants={item} className="mt-20">
           <p className="mb-5 text-center text-xs text-muted-foreground">
-            Tools I reach for
+            {copy.hero.toolsLabel}
           </p>
           <div className="mask-fade relative overflow-hidden">
             <div className="flex w-max animate-marquee gap-10">
