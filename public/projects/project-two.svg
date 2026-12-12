@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#12262b" />
+  <g fill="none" stroke="#35c9ba" stroke-opacity="0.45">
+    <path d="M0 500 L300 220 L520 380 L800 90" stroke-width="1.5" />
+    <path d="M0 540 L300 260 L520 420 L800 130" stroke-width="1" />
+  </g>
+  <text x="80" y="120" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#35c9ba" fill-opacity="0.8">PROJECT COVER</text>
+  <text x="400" y="330" font-family="Georgia, serif" font-style="italic" font-size="72" fill="#e7fbf7" text-anchor="middle" opacity="0.85">02</text>
+</svg>

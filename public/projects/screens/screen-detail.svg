@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#f8f4ec"/>
+  <rect x="24" y="24" width="352" height="172" rx="18" fill="#0b7f77"/>
+  <g fill="none" stroke="#e7fbf7" stroke-opacity="0.4">
+    <circle cx="300" cy="70" r="66"/>
+    <circle cx="300" cy="70" r="104"/>
+    <rect x="52" y="128" width="120" height="44" rx="10"/>
+  </g>
+  <text x="48" y="72" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="4" fill="#e7fbf7" opacity="0.85">DETAIL</text>
+  <rect x="24" y="224" width="70" height="20" rx="10" fill="#dff2ef"/>
+  <rect x="102" y="224" width="52" height="20" rx="10" fill="#ffffff" stroke="#cfd9e2"/>
+  <rect x="24" y="262" width="292" height="16" rx="8" fill="#182b2e" opacity="0.85"/>
+  <rect x="24" y="286" width="216" height="16" rx="8" fill="#182b2e" opacity="0.65"/>
+  <g fill="#556575" opacity="0.65">
+    <rect x="24" y="322" width="352" height="9" rx="4.5"/>
+    <rect x="24" y="340" width="330" height="9" rx="4.5"/>
+    <rect x="24" y="358" width="344" height="9" rx="4.5"/>
+    <rect x="24" y="384" width="300" height="9" rx="4.5"/>
+    <rect x="24" y="402" width="338" height="9" rx="4.5"/>
+    <rect x="24" y="428" width="196" height="9" rx="4.5"/>
+  </g>
+  <rect x="24" y="456" width="128" height="26" rx="13" fill="#0b7f77"/>
+  <text x="24" y="482" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#556575">DETAIL SCREEN PLACEHOLDER</text>
+</svg>

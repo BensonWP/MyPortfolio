@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#e4eaf0" />
+  <g fill="none" stroke="#0b7f77" stroke-opacity="0.4">
+    <rect x="120" y="180" width="560" height="300" rx="16" />
+    <line x1="120" y1="250" x2="680" y2="250" />
+    <circle cx="160" cy="215" r="6" />
+    <circle cx="185" cy="215" r="6" />
+    <circle cx="210" cy="215" r="6" />
+  </g>
+  <text x="120" y="120" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#0b7f77">PROJECT COVER</text>
+  <text x="400" y="360" font-family="Georgia, serif" font-style="italic" font-size="72" fill="#0b7f77" text-anchor="middle" opacity="0.7">03</text>
+</svg>
