@@ -3,14 +3,14 @@ import { sharedProfile } from "./shared";
 
 export const en: LocaleContent = {
   profile: {
-    roles: ["Full Stack Developer", "Flutter"],
+    roles: ["Full Stack Developer"],
     headline: {
       lead: "Turning ideas into",
       accent: "real apps",
       close: "that are tested before release.",
     },
     intro:
-      "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps with Flutter and web systems with Laravel, PHP, and MySQL.",
+      "Hi, I'm Benson Wira Pambudi, a full stack developer building mobile apps and web systems — from data model to interface.",
     availability: "Open To Work",
   },
   about: {
