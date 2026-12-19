@@ -3,14 +3,14 @@ import { sharedProfile } from "./shared";
 
 export const id: LocaleContent = {
   profile: {
-    roles: ["Full Stack Developer", "Flutter", "Alur kerja berbantuan AI"],
+    roles: ["Full Stack Developer", "Flutter"],
     headline: {
-      lead: "Dari model data",
-      accent: "ke antarmuka",
-      close: "yang bertahan di perangkat nyata.",
+      lead: "Mengubah ide menjadi",
+      accent: "aplikasi nyata",
+      close: "yang teruji sebelum rilis.",
     },
     intro:
-      "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dengan Flutter dan sistem web dengan Laravel, PHP, dan MySQL. Saya memakai AI sebagai alat bantu, lalu memverifikasi hasilnya sampai benar-benar terbukti.",
+      "Halo, saya Benson Wira Pambudi, full stack developer yang membangun aplikasi Android dengan Flutter dan sistem web dengan Laravel, PHP, dan MySQL.",
     availability: "Open To Work",
   },
   about: {
@@ -21,7 +21,7 @@ export const id: LocaleContent = {
     lead: "Saya senang pada bagian pekerjaan ketika desain harus bertahan di perangkat pengguna: konten asli, layar kecil, koneksi lambat, dan pengguna keyboard.",
     paragraphs: [
       "Pekerjaan saya berada di titik pertemuan model data dan antarmuka. Proyek pribadi saya adalah aplikasi Flutter dengan Drift/SQLite atau Firebase di belakangnya, sedangkan pengalaman magang saya adalah sistem web Laravel dengan MySQL dan REST API, jadi sebuah fitur mulai dari skema dan aturan sync sebelum menjadi layar.",
-      "Saya memakai AI sebagai akselerator, bukan autopilot: saya menulis spesifikasinya, meninjau hasilnya baris demi baris, dan baru menyebut selesai ketika test, analyze yang bersih, dan pengecekan manual di perangkat nyata sepakat. Kasus tepi mendapat perhatian yang sama seperti jalur utama.",
+      "Saya tidak menyebut fitur selesai hanya karena tampilannya sudah jadi. Fiturnya baru benar-benar selesai ketika unit test-nya lulus, analyze bersih, dan perilakunya juga benar saat saya cek manual di perangkat nyata. Kasus tepi saya perlakukan sama seriusnya dengan alur normal.",
     ],
     services: [
       {

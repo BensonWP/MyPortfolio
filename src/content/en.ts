@@ -3,14 +3,14 @@ import { sharedProfile } from "./shared";
 
 export const en: LocaleContent = {
   profile: {
-    roles: ["Full Stack Developer", "Flutter", "AI-assisted workflow"],
+    roles: ["Full Stack Developer", "Flutter"],
     headline: {
-      lead: "From data model",
-      accent: "to interface",
-      close: "that holds up on real devices.",
+      lead: "Turning ideas into",
+      accent: "real apps",
+      close: "that are tested before release.",
     },
     intro:
-      "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps with Flutter and web systems with Laravel, PHP, and MySQL. I use AI as a tool, then verify the result until it holds up.",
+      "Hi, I'm Benson Wira Pambudi, a full stack developer building Android apps with Flutter and web systems with Laravel, PHP, and MySQL.",
     availability: "Open To Work",
   },
   about: {
@@ -21,7 +21,7 @@ export const en: LocaleContent = {
     lead: "I like the part of the job where a design has to hold up on a real device: real content, small screens, slow connections, and keyboard users.",
     paragraphs: [
       "My work sits where the data model and the interface meet. Most of my personal projects are Flutter apps backed by Drift/SQLite or Firebase, while my internship work was Laravel web systems on MySQL with REST APIs, so a feature starts as a schema and a sync rule before it becomes a screen.",
-      "I use AI as an accelerator, not an autopilot: I write the spec, review what comes back line by line, and only call it done when tests, a clean analyze, and a manual pass on a real device agree. Edge cases get the same attention as the happy path.",
+      "I do not call a feature done just because it looks finished. It is only done when its unit tests pass, analysis is clean, and its behavior also holds up in a manual pass on a real device. I treat edge cases as seriously as the normal path.",
     ],
     services: [
       {
